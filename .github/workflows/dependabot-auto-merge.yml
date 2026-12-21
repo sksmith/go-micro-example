@@ -4,7 +4,7 @@
 #
 # This workflow only *enables* auto-merge; it does not force it.
 # GitHub still waits for required status checks (the test /
-# lint / sec / vuln / trivy / secret matrix in main.yml) before
+# lint / sec / vuln / trivy / secret / openapi matrix in validate.yml) before
 # the PR actually merges. If a check goes red, the PR sits with
 # auto-merge enabled until the failure is resolved or the PR is
 # closed.
@@ -15,9 +15,16 @@
 #
 # Permissions: contents:write so the merge can land; pull-requests:
 # write to call gh pr merge --auto and gh pr review --approve.
+#
+# Trigger: plain pull_request, as in GitHub's documented Dependabot
+# auto-merge example. Dependabot PRs get the write-scoped token
+# requested below. The job-level `if` skips every other PR. It used
+# pull_request_target, which runs with write access in the base
+# branch's context (a known footgun) and failed to start
+# (startup_failure) on PRs pushed by some integrations.
 
 name: Dependabot auto-merge
-on: pull_request_target
+on: pull_request
 
 permissions:
   contents: write
