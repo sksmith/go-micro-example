@@ -163,3 +163,33 @@ func TestLookupRequiresSku(t *testing.T) {
 		t.Fatal("expected error for empty sku")
 	}
 }
+
+func TestLookupKeepsSkuInsideProductsPath(t *testing.T) {
+	var gotPath atomic.Value
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		gotPath.Store(r.URL.EscapedPath())
+		w.Header().Set("Content-Type", "application/json")
+		_, _ = w.Write([]byte(`{"sku":"x"}`))
+	}))
+	defer srv.Close()
+	c := newClient(t, srv, catalog.Config{})
+
+	for _, tc := range []struct{ sku, wantPath string }{
+		{"SKU-1", "/products/SKU-1"},
+		{"../admin", "/products/..%2Fadmin"},
+		{"a/b", "/products/a%2Fb"},
+	} {
+		if _, err := c.Lookup(context.Background(), tc.sku); err != nil {
+			t.Fatalf("Lookup(%q): %v", tc.sku, err)
+		}
+		if got := gotPath.Load(); got != tc.wantPath {
+			t.Errorf("Lookup(%q) requested %v, want %s", tc.sku, got, tc.wantPath)
+		}
+	}
+
+	for _, sku := range []string{".", ".."} {
+		if _, err := c.Lookup(context.Background(), sku); err == nil {
+			t.Errorf("Lookup(%q) succeeded, want an error", sku)
+		}
+	}
+}

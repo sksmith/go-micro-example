@@ -199,13 +199,19 @@ func (c *HTTPClient) Lookup(ctx context.Context, sku string) (Product, error) {
 	if sku == "" {
 		return Product{}, errors.New("catalog: sku is required")
 	}
+	// url.JoinPath cleans "." and ".." segments, so a SKU of ".." would
+	// address a different upstream path. Escaping handles "/" and the
+	// rest; dot segments have to be refused outright.
+	if sku == "." || sku == ".." {
+		return Product{}, fmt.Errorf("catalog: invalid sku %q", sku)
+	}
 
 	// Total-deadline ctx: bounds the whole Lookup including retries.
 	// Per-attempt timeout (httpClient.Timeout) bounds each Do().
 	totalCtx, cancel := context.WithTimeout(ctx, c.timeout)
 	defer cancel()
 
-	endpoint, err := url.JoinPath(c.baseURL, "products", sku)
+	endpoint, err := url.JoinPath(c.baseURL, "products", url.PathEscape(sku))
 	if err != nil {
 		return Product{}, fmt.Errorf("build url: %w", err)
 	}

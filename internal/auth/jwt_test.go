@@ -6,7 +6,7 @@ import (
 	"testing"
 	"time"
 
-	"github.com/golang-jwt/jwt/v4"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/sksmith/go-micro-example/internal/auth"
 	"github.com/sksmith/go-micro-example/internal/user"
 )
@@ -146,5 +146,53 @@ func TestParseRejectsAlgNone(t *testing.T) {
 	}
 	if _, err := s.Parse(signed); err == nil {
 		t.Error("expected error on alg=none token")
+	}
+}
+
+// signRaw signs arbitrary claims with validKey so tests can exercise
+// Parse's issuer / audience / expiry checks directly.
+func signRaw(t *testing.T, c jwt.RegisteredClaims) string {
+	t.Helper()
+	signed, err := jwt.NewWithClaims(jwt.SigningMethodHS256, c).SignedString([]byte(validKey))
+	if err != nil {
+		t.Fatalf("sign: %v", err)
+	}
+	return signed
+}
+
+func TestParseChecksIssuerAudienceAndExpiry(t *testing.T) {
+	s, _ := auth.NewSigner([]byte(validKey), 0, true)
+	// Take the real issuer and audience from a token the signer issued.
+	tok, _, _ := s.Issue(user.User{Username: "alice"})
+	good, err := s.Parse(tok)
+	if err != nil {
+		t.Fatalf("parse issued token: %v", err)
+	}
+	exp := jwt.NewNumericDate(time.Now().Add(time.Hour))
+
+	tests := []struct {
+		name    string
+		claims  jwt.RegisteredClaims
+		wantErr error
+	}{
+		{"valid", jwt.RegisteredClaims{Subject: "alice", Issuer: good.Issuer, Audience: good.Audience, ExpiresAt: exp}, nil},
+		{"wrong issuer", jwt.RegisteredClaims{Subject: "alice", Issuer: "someone-else", Audience: good.Audience, ExpiresAt: exp}, jwt.ErrTokenInvalidIssuer},
+		{"wrong audience", jwt.RegisteredClaims{Subject: "alice", Issuer: good.Issuer, Audience: jwt.ClaimStrings{"other-service"}, ExpiresAt: exp}, jwt.ErrTokenInvalidAudience},
+		{"missing audience", jwt.RegisteredClaims{Subject: "alice", Issuer: good.Issuer, ExpiresAt: exp}, jwt.ErrTokenRequiredClaimMissing},
+		{"missing expiry", jwt.RegisteredClaims{Subject: "alice", Issuer: good.Issuer, Audience: good.Audience}, jwt.ErrTokenRequiredClaimMissing},
+	}
+	for _, tc := range tests {
+		t.Run(tc.name, func(t *testing.T) {
+			_, err := s.Parse(signRaw(t, tc.claims))
+			if tc.wantErr == nil {
+				if err != nil {
+					t.Fatalf("unexpected error: %v", err)
+				}
+				return
+			}
+			if !errors.Is(err, tc.wantErr) {
+				t.Fatalf("got %v, want %v", err, tc.wantErr)
+			}
+		})
 	}
 }

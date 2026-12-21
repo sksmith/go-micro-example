@@ -68,3 +68,19 @@ func TestSensitiveCredentialsHaveNoBakedDefaults(t *testing.T) {
 		}
 	}
 }
+
+// TestLoadDecodesTypedValues checks that the viper decode hooks turn
+// file values into the typed String/Bool/IntConfig wrappers.
+func TestLoadDecodesTypedValues(t *testing.T) {
+	cfg := config.Load("decode_hooks_test")
+
+	if cfg.Db.Name.Value != "decode-test-db" {
+		t.Errorf("db.name got=%q want=%q", cfg.Db.Name.Value, "decode-test-db")
+	}
+	if !cfg.Db.Clean.Value {
+		t.Errorf("db.clean got=false want=true")
+	}
+	if cfg.Db.Pool.MaxSize.Value != 7 {
+		t.Errorf("db.pool.maxSize got=%d want=7", cfg.Db.Pool.MaxSize.Value)
+	}
+}

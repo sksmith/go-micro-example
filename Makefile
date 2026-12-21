@@ -74,18 +74,18 @@ docker:
 		-t $(IMG_NAME):$(IMG_TAG) .
 
 tools:
-	go install github.com/securego/gosec/v2/cmd/gosec@latest
-	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
+	go install github.com/securego/gosec/v2/cmd/gosec@v2.31.0
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 	go install github.com/swaggo/swag/v2/cmd/swag@v2.0.0-rc5
 	go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.7.0
 	# OPS-003: gofumpt enforces stricter Go formatting; the
 	# pre-commit hook and golangci-lint formatter both depend on it.
-	go install mvdan.cc/gofumpt@latest
-	# govulncheck is pinned (not @latest) so the tool surface that
+	go install mvdan.cc/gofumpt@v0.12.0
+	# Every tool is pinned (not @latest) so the tool surface that
 	# decides whether `make verify` passes is reproducible across
-	# developer machines and CI. Bump intentionally; the other tools
-	# above are still @latest pending a similar pass.
-	go install golang.org/x/vuln/cmd/govulncheck@v1.3.0
+	# developer machines and CI, and matches the versions in
+	# .github/workflows. Bump intentionally, in both places.
+	go install golang.org/x/vuln/cmd/govulncheck@v1.11.0
 
 # OPS-003: install pre-commit hooks against .pre-commit-config.yaml.
 # Requires the `pre-commit` CLI (brew install pre-commit on macOS,

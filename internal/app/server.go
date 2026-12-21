@@ -140,6 +140,9 @@ func modernTLSConfig() *tls.Config {
 	return &tls.Config{
 		MinVersion: tls.VersionTLS12,
 		CurvePreferences: []tls.CurveID{
+			// Hybrid post-quantum key exchange first (TLS 1.3 only);
+			// clients without it fall back to the classical curves.
+			tls.X25519MLKEM768,
 			tls.X25519,
 			tls.CurveP256,
 			tls.CurveP384,
