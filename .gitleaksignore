@@ -1,0 +1,32 @@
+# Known example / local-dev credentials, reviewed and accepted. None is a real secret:
+#  - scripts/setup-rmq.sh, scripts/call-api.sh: RabbitMQ's default guest login and the local admin user
+#  - README.md, deploy/README.md: the documented example user
+#  - jwt_test.go: fixed signing key used only by tests
+# Each line is a gitleaks fingerprint (commit:file:rule:line). New findings still fail.
+4834b361184092667d14935a1d4e03362dd417ce:scripts/call-api.sh:curl-auth-user:1
+4834b361184092667d14935a1d4e03362dd417ce:scripts/call-api.sh:curl-auth-user:12
+4834b361184092667d14935a1d4e03362dd417ce:scripts/call-api.sh:curl-auth-user:15
+4834b361184092667d14935a1d4e03362dd417ce:scripts/call-api.sh:curl-auth-user:5
+4834b361184092667d14935a1d4e03362dd417ce:scripts/call-api.sh:curl-auth-user:8
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:1
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:16
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:20
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:24
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:31
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:35
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:39
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:5
+4834b361184092667d14935a1d4e03362dd417ce:scripts/setup-rmq.sh:curl-auth-user:9
+ad4d8b36c13b63bc1cb815c36b8d97b1486c9438:scripts/call-api.sh:curl-auth-user:44
+ad4d8b36c13b63bc1cb815c36b8d97b1486c9438:scripts/call-api.sh:curl-auth-user:48
+b29ea5cce07bcddffd819c78d80c02b3daf826af:README.md:curl-auth-header:79
+b29ea5cce07bcddffd819c78d80c02b3daf826af:README.md:curl-auth-user:79
+b29ea5cce07bcddffd819c78d80c02b3daf826af:core/auth/jwt_test.go:generic-api-key:14
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:19
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:23
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:27
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:31
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:34
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:37
+c83695946121035cfe8dab924bda793d72733b7e:scripts/call-api.sh:curl-auth-user:40
+d228e21489b39a01b03406d4c065f5009eb8ae5e:deploy/README.md:curl-auth-user:353

@@ -3,6 +3,12 @@ on:
   pull_request:
     branches:
       - master
+  # Also run on master itself: code scanning closes an alert only when an
+  # analysis of the default branch stops reporting it, and the README
+  # badge reports this workflow's status on master.
+  push:
+    branches:
+      - master
 permissions:
   contents: read
   security-events: write
