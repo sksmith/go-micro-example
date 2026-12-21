@@ -9,7 +9,7 @@ import (
 	"fmt"
 	"time"
 
-	"github.com/golang-jwt/jwt/v4"
+	"github.com/golang-jwt/jwt/v5"
 	"github.com/google/uuid"
 	"github.com/sksmith/go-micro-example/internal/user"
 )
@@ -134,18 +134,18 @@ func (s *Signer) Parse(token string) (*Claims, error) {
 			return nil, fmt.Errorf("unexpected signing method: %v", t.Header["alg"])
 		}
 		return s.key, nil
-	}, jwt.WithValidMethods([]string{"HS256"}))
+	},
+		jwt.WithValidMethods([]string{"HS256"}),
+		jwt.WithIssuer(s.issuer),
+		jwt.WithAudience(s.audience),
+		// Every token this signer issues carries exp; reject any that don't.
+		jwt.WithExpirationRequired(),
+	)
 	if err != nil {
 		return nil, err
 	}
 	if !parsed.Valid {
 		return nil, errors.New("invalid token")
-	}
-	if c.Issuer != s.issuer {
-		return nil, fmt.Errorf("unexpected issuer: %s", c.Issuer)
-	}
-	if !c.VerifyAudience(s.audience, true) {
-		return nil, errors.New("unexpected audience")
 	}
 	return c, nil
 }

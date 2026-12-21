@@ -1,0 +1,8 @@
+# Fixture for TestLoadDecodesTypedValues: every value differs from its
+# default, so the test proves the decode hooks applied the file.
+profile: decode-test
+db:
+  name: decode-test-db
+  clean: true
+  pool:
+    maxSize: 7
