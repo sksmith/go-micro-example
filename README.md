@@ -1,8 +1,7 @@
 # Go Micro Example
 
-![Linter](https://github.com/sksmith/go-micro-example/actions/workflows/lint.yml/badge.svg)
-![Security](https://github.com/sksmith/go-micro-example/actions/workflows/sec.yml/badge.svg)
-![Test](https://github.com/sksmith/go-micro-example/actions/workflows/test.yml/badge.svg)
+[![Validate](https://github.com/sksmith/go-micro-example/actions/workflows/validate.yml/badge.svg?branch=master&event=push)](https://github.com/sksmith/go-micro-example/actions/workflows/validate.yml?query=branch%3Amaster)
+[![Scheduled scans](https://github.com/sksmith/go-micro-example/actions/workflows/scheduled.yml/badge.svg)](https://github.com/sksmith/go-micro-example/actions/workflows/scheduled.yml)
 
 This sample project was created as a collection of the various things I've learned about best
 practices building microservices using Go. I structured the project using a hexagonal style abstracting
