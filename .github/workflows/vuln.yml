@@ -25,6 +25,10 @@ jobs:
         run: govulncheck -format sarif ./... > govulncheck.sarif
       - name: Upload SARIF
         if: ${{ always() && hashFiles('govulncheck.sarif') != '' }}
+        # govulncheck can emit SARIF that code scanning rejects ("stacks
+        # contains duplicate item"). A rejected upload must not hide the
+        # real gate below, which reports the findings in text form.
+        continue-on-error: true
         uses: github/codeql-action/upload-sarif@v4
         with:
           sarif_file: govulncheck.sarif
