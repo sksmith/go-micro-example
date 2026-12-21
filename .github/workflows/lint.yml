@@ -19,7 +19,7 @@ jobs:
         id: lint
         uses: golangci/golangci-lint-action@v9
         with:
-          version: v2.12.2
+          version: v2.16.0
           args: --output.sarif.path=golangci-lint.sarif --output.text.path=stdout
       - name: Upload SARIF
         if: ${{ always() && hashFiles('golangci-lint.sarif') != '' }}
