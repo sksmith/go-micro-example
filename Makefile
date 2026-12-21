@@ -76,8 +76,8 @@ docker:
 tools:
 	go install github.com/securego/gosec/v2/cmd/gosec@latest
 	go install github.com/golangci/golangci-lint/cmd/golangci-lint@latest
-	go install github.com/swaggo/swag/v2/cmd/swag@latest
-	go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
+	go install github.com/swaggo/swag/v2/cmd/swag@v2.0.0-rc5
+	go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@v2.7.0
 	# OPS-003: gofumpt enforces stricter Go formatting; the
 	# pre-commit hook and golangci-lint formatter both depend on it.
 	go install mvdan.cc/gofumpt@latest

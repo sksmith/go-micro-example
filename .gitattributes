@@ -1,0 +1,4 @@
+# Check out text files with LF endings on every OS. The golden-file
+# tests in internal/web compare rendered templates byte-for-byte, and a
+# CRLF checkout (git's default on Windows) breaks them.
+* text=auto eol=lf
