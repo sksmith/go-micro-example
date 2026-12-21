@@ -47,14 +47,14 @@ build:
 	go build -ldflags "-X github.com/sksmith/go-micro-example/config.AppVersion=$(VER)\
 		-X github.com/sksmith/go-micro-example/config.Sha1Version=$(SHA1)\
 		-X github.com/sksmith/go-micro-example/config.BuildTime=$(NOW)"\
-		-o ./bin/go-micro-example ./cmd
+		-o ./bin/go-micro-example ./cmd/server
 
 test:
 	go test -cover ./...
 
 run:
 	echo "executing the application"
-	go run ./cmd/.
+	go run ./cmd/server
 
 # IMG_NAME / IMG_TAG default to the local-overlay reference. The
 # deploy/overlays/local Kustomization rewrites ghcr.io/sksmith/go-micro-example

@@ -1,8 +1,8 @@
 # Go Micro Example
 
-![Linter](https://github.com/sksmith/note-server/actions/workflows/lint.yml/badge.svg)
-![Security](https://github.com/sksmith/note-server/actions/workflows/sec.yml/badge.svg)
-![Test](https://github.com/sksmith/note-server/actions/workflows/test.yml/badge.svg)
+![Linter](https://github.com/sksmith/go-micro-example/actions/workflows/lint.yml/badge.svg)
+![Security](https://github.com/sksmith/go-micro-example/actions/workflows/sec.yml/badge.svg)
+![Test](https://github.com/sksmith/go-micro-example/actions/workflows/test.yml/badge.svg)
 
 This sample project was created as a collection of the various things I've learned about best
 practices building microservices using Go. I structured the project using a hexagonal style abstracting
@@ -80,11 +80,13 @@ scripts/, web/              # ops scripts, frontend source
 ## Running the Application Locally
 
 This project requires that you have Docker, Go and Make installed locally. If you do, you can start
-the application first by starting the docker-compose file, then start the application using the
+the backing services from the docker-compose file, then start the application using the
 supplied Makefile.
 
 ```shell
-docker-compose -f ./scripts/docker-compose.yml up -d
+cp .env.example .env            # dev credentials matching docker-compose.yml
+set -a; source .env; set +a
+docker-compose up -d postgres rabbitmq redpanda redis
 make run
 ```
 
@@ -92,7 +94,7 @@ If you want to create a deployable executable and run it:
 
 ```shell
 make build
-./bin/inventory
+./bin/go-micro-example
 ```
 
 ### Run Docker Compose
@@ -714,7 +716,7 @@ perfect for services that need to be highly elastic on demand.
 ### X. Dev/Prod Parity
 
 Docker makes standing up a prod-like environment on your local environment a breeze. This application has
-[a docker-compose file](scripts/docker-compose.yml) that starts up a local instance of rabbit and postgres. This 
+[a docker-compose file](docker-compose.yml) that starts up a local instance of rabbit and postgres. This 
 obviously doesn't account for ensuring your dev and stage environments are up to snuff but at least that's a good start 
 for local development.
 
